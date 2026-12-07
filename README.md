@@ -51,8 +51,7 @@ share the same weights.
 | [Stage 4 Conv](https://huggingface.co/Inception3D/LoopViM/tree/main/loopvim-stage4-conv-final) | Convolutional | Default demo and the paper's main results |
 | [Stage 2 Linear](https://huggingface.co/Inception3D/LoopViM/tree/main/loopvim-stage2-linear-final) | Linear | Reconstruction with the Stage 2 checkpoint |
 
-For private access, sign in with `hf auth login`. Set `MODEL` to the checkpoint
-you want to download and run.
+Set `MODEL` to the checkpoint you want to download and run.
 
 ```bash
 MODEL=loopvim-stage4-conv-final  # or loopvim-stage2-linear-final
