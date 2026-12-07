@@ -28,7 +28,7 @@ LoopViM sets a **new Pareto frontier for 3D reconstruction**. You get better res
 
 Here’s what thinking deeper looks like in 3D. [Try the slider.](https://rover-xingyu.github.io/LoopViM/#effort)
 
-https://github.com/user-attachments/assets/02bbd7cb-26b5-48c3-80ba-4cb2aae83c92
+https://github.com/user-attachments/assets/0f8f79c3-bf2c-4ce4-87d1-b7204ff2e7f6
 
 ## Install
 
