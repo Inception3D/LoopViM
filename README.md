@@ -1,10 +1,14 @@
 # LoopViM: Looped Visual Memory Transformer
 
-LoopViM reconstructs 3D geometry and camera poses from multiple views. It retains
-dense visual features for fine-grained prediction and uses a compact working memory
-to gather and redistribute evidence across views at each recurrent step. A single
-set of model weights supports different memory capacities and recurrent depths at
-inference time.
+More loops let a transformer think deeper, but each takes time. We run **24 loops, going 3× deeper than full attention on the same time budget.**
+
+How? We loop over a summary of the images in working memory. Full attention links every pair of image patches. LoopViM links them through working memory.
+
+The more images you add, the bigger the speedup. At 1,000 images, LoopViM runs the same number of loops in about **10% of the time** full attention takes.
+
+LoopViM sets a **new Pareto frontier for 3D reconstruction**. You get better results with less compute. [See the quality–compute curve.](https://rover-xingyu.github.io/LoopViM/#lvmt-pareto)
+
+Here’s what thinking deeper looks like in 3D. [Try the slider.](https://rover-xingyu.github.io/LoopViM/#effort)
 
 ## Install
 
