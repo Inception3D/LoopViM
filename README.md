@@ -15,6 +15,8 @@
   <a href="https://apchenstu.github.io/">Anpei Chen</a>
 </p>
 
+https://github.com/user-attachments/assets/0b85e9a5-3620-450e-892b-e97882e3b456
+
 More loops let a transformer think deeper, but each takes time. We run **24 loops, going 3× deeper than full attention on the same time budget.**
 
 How? We loop over a summary of the images in working memory. Full attention links every pair of image patches. LoopViM links them through working memory.
@@ -23,7 +25,11 @@ The more images you add, the bigger the speedup. At 1,000 images, LoopViM runs t
 
 LoopViM sets a **new Pareto frontier for 3D reconstruction**. You get better results with less compute. [See the quality–compute curve.](https://rover-xingyu.github.io/LoopViM/#lvmt-pareto)
 
+[![Mean reconstruction task score versus mean TFLOPs for LoopViM and the comparison models](docs/media/quality-compute.png)](https://rover-xingyu.github.io/LoopViM/#lvmt-pareto)
+
 Here’s what thinking deeper looks like in 3D. [Try the slider.](https://rover-xingyu.github.io/LoopViM/#effort)
+
+https://github.com/user-attachments/assets/e6867a95-26bf-4296-93ec-3fbe8e6042a7
 
 ## Install
 
