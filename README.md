@@ -1,4 +1,19 @@
-# LoopViM: Looped Visual Memory Transformer
+<h1 align="center"><a href="https://rover-xingyu.github.io/LoopViM/">LoopViM: Looped Visual Memory Transformer</a></h1>
+
+<p align="center">
+  <a href="https://rover-xingyu.github.io/LoopViM/"><img alt="Project Page" src="https://img.shields.io/badge/Project-Page-33728E.svg"></a>
+  <picture><img alt="arXiv" src="https://img.shields.io/badge/arXiv-b31b1b.svg?logo=arxiv&amp;logoColor=white"></picture>
+  <a href="https://huggingface.co/Inception3D/LoopViM"><img alt="Model Weights on Hugging Face" src="https://img.shields.io/badge/Model-Weights-FFD21E.svg?logo=huggingface&amp;logoColor=white"></a>
+</p>
+
+<p align="center">
+  <a href="https://rover-xingyu.github.io/">Xingyu Chen</a>,
+  <a href="https://fanegg.github.io/">Yue Chen</a>,
+  <a href="https://gaohchen.github.io/">Huachen Gao</a>,
+  <a href="https://mabaorui.github.io/">Baorui Ma</a>,
+  <a href="https://www.cvlibs.net/">Andreas Geiger</a>,
+  <a href="https://apchenstu.github.io/">Anpei Chen</a>
+</p>
 
 More loops let a transformer think deeper, but each takes time. We run **24 loops, going 3× deeper than full attention on the same time budget.**
 
