@@ -1,0 +1,17 @@
+defaults:
+- model: loopvim
+- data: base
+- user: default
+- trainer: default
+- _self_
+model:
+  img_size: 504
+  depth_head_type: conv
+  load_patch_embed_weights: false
+data:
+  image_size: 504
+  patch_size: 14
+trainer:
+  experiment_name: loopvim
+  mixed_precision: bf16
+  ckpt_dir: ${oc.env:LOOPVIM_FINAL_MODELS_ROOT,outputs/final_models}/loopvim-stage4-conv-final

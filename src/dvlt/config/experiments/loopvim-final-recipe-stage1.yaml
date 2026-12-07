@@ -1,0 +1,17 @@
+defaults:
+- loopvim-final-recipe-common
+- _self_
+model:
+  load_patch_embed_weights: true
+  train_recurrent_depths: null
+  train_recurrent_depth_sampling: null
+data:
+  tokens_per_batch: 135360
+trainer:
+  experiment_name: loopvim-final-recipe-stage1
+  ckpt_dir: ''
+  learning_rate: 0.0003
+  lr_warmup_steps: 0
+  max_train_steps: 200000
+  validation_recurrent_depths:
+  - 16

@@ -1,0 +1,5 @@
+WAI preprocessing is adapted from facebookresearch/map-anything,
+upstream commit c845b8f4f6cde0c20aecd87573656c3f69f5b2b0 (Apache-2.0).
+Copyright Meta Platforms, Inc. and affiliates.
+LoopViM adaptations cover public ASE V1, portable paths, data validation,
+DL3DV image scaling, TartanAir bad frames, and resumable processing.

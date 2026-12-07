@@ -1,0 +1,7 @@
+# Dataset locations are supplied by the user; no machine profile is required.
+data_root: "${oc.env:DVLT_CUT3R_ROOT,datasets/cut3r}"
+mapanything_data_root: "${oc.env:WAI_DATA,datasets/wai_data}"
+mapanything_metadata_dir: "${oc.env:WAI_META,datasets/mapanything_metadata}"
+mapanything_unrealstereo4k_root: "${oc.env:DVLT_MAPANYTHING_UNREALSTEREO4K_ROOT,${user.mapanything_data_root}/unrealstereo4k}"
+mapanything_unrealstereo4k_covisibility_root: "${oc.env:DVLT_MAPANYTHING_UNREALSTEREO4K_COVISIBILITY_ROOT,null}"
+mapanything_tav2_wb_covisibility_graph_cache_path: "${oc.env:DVLT_TAV2_WB_COVISIBILITY_GRAPH_CACHE_PATH,null}"

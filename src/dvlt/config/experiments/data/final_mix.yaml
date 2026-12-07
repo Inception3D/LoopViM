@@ -1,0 +1,822 @@
+# Final 22-source training mixture and 13-source validation protocol.
+defaults:
+- base
+- _self_
+_target_: dvlt.data.module.DataModule
+train_datasets:
+  ase_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAITrainDataset
+    view_ranking: index
+    window_size_ratio: 3.0
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    virtual_size: null
+    wai_class: ASEWAI
+    wai_kwargs:
+      split: train
+      ROOT: ${user.mapanything_data_root}/ase
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  blendedmvs_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAITrainDataset
+    view_ranking: index
+    window_size_ratio: 3.0
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    virtual_size: null
+    wai_class: BlendedMVSWAI
+    wai_kwargs:
+      split: train
+      ROOT: ${user.mapanything_data_root}/blendedmvs
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  dl3dv_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAITrainDataset
+    view_ranking: index
+    view_sampling: random_ordered
+    window_size_ratio: 3.0
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    virtual_size: null
+    wai_class: DL3DVWAI
+    wai_kwargs:
+      split: train
+      ROOT: ${user.mapanything_data_root}/dl3dv
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      mvs_confidence_filter_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  dynamicreplica_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAITrainDataset
+    view_ranking: index
+    view_sampling: random_ordered
+    window_size_ratio: 30.0
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    virtual_size: null
+    wai_class: DynamicReplicaWAI
+    wai_kwargs:
+      split: train
+      ROOT: ${user.mapanything_data_root}/dynamicreplica
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  megadepth_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAITrainDataset
+    view_ranking: pose
+    view_sampling: random
+    window_size_ratio: 4.0
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    virtual_size: null
+    wai_class: MegaDepthWAI
+    wai_kwargs:
+      split: train
+      ROOT: ${user.mapanything_data_root}/megadepth
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  mpsd_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAITrainDataset
+    view_ranking: index
+    window_size_ratio: 2.0
+    max_depth_thresh: 500.0
+    depth_filter_percentile: 95
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    virtual_size: null
+    wai_class: MPSDWAI
+    wai_kwargs:
+      split: train
+      ROOT: ${user.mapanything_data_root}/mpsd
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.15
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  mvs_synth_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAITrainDataset
+    view_ranking: pose
+    view_sampling: random
+    window_size_ratio: 10.0
+    max_depth_thresh: 500.0
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    virtual_size: null
+    wai_class: MVSSynthWAI
+    wai_kwargs:
+      split: train
+      ROOT: ${user.mapanything_data_root}/mvs_synth
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  paralleldomain4d_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAITrainDataset
+    view_ranking: index
+    view_sampling: random
+    window_size_ratio: 2.0
+    max_depth_thresh: 500.0
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    virtual_size: null
+    wai_class: ParallelDomain4DWAI
+    wai_kwargs:
+      split: train
+      ROOT: ${user.mapanything_data_root}/paralleldomain4d
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  sailvos3d_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAITrainDataset
+    view_ranking: index
+    view_sampling: random_ordered
+    window_size_ratio: 2.0
+    max_depth_thresh: 500.0
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    virtual_size: null
+    wai_class: SAILVOS3DWAI
+    wai_kwargs:
+      split: train
+      ROOT: ${user.mapanything_data_root}/sailvos3d
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  scannetpp_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAITrainDataset
+    view_ranking: pose
+    view_sampling: random_ordered
+    window_size_ratio: 10.0
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    virtual_size: null
+    wai_class: ScanNetPPWAI
+    wai_kwargs:
+      split: train
+      ROOT: ${user.mapanything_data_root}/scannetppv2
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  spring_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAITrainDataset
+    view_ranking: index
+    view_sampling: random_ordered
+    window_size_ratio: 10.0
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    virtual_size: null
+    wai_class: SpringWAI
+    wai_kwargs:
+      split: train
+      ROOT: ${user.mapanything_data_root}/spring
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  tav2_wb_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAITrainDataset
+    view_ranking: index
+    view_sampling: random
+    window_size_ratio: 3.0
+    max_depth_thresh: 500.0
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    covisibility_graph_cache_path: ${user.mapanything_tav2_wb_covisibility_graph_cache_path}
+    virtual_size: null
+    wai_class: TartanAirV2WBWAI
+    wai_kwargs:
+      split: train
+      ROOT: ${user.mapanything_data_root}/tav2_wb
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  unrealstereo4k_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAITrainDataset
+    view_ranking: index
+    view_sampling: random_ordered
+    window_size_ratio: 2.0
+    max_depth_thresh: 500.0
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    covisibility_fallback_root: ${user.mapanything_unrealstereo4k_covisibility_root}
+    virtual_size: null
+    wai_class: UnrealStereo4KWAI
+    wai_kwargs:
+      split: train
+      ROOT: ${user.mapanything_unrealstereo4k_root}
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  co3d_stream3r:
+    _target_: dvlt.data.datasets.parser.dataverse.DataverseTrainDataset
+    view_ranking: pose
+    view_sampling: random
+    window_size_ratio: 10.0
+    dataverse_cfg:
+      target: stream3r_cut3r.Stream3RCo3D
+      params:
+        data_root: ${user.data_root}/co3d_processed
+        split: train
+  wildrgbd_stream3r:
+    _target_: dvlt.data.datasets.parser.dataverse.DataverseTrainDataset
+    view_ranking: pose
+    view_sampling: random
+    window_size_ratio: null
+    dataverse_cfg:
+      target: stream3r_cut3r.Stream3RWildRGBD
+      params:
+        data_root: ${user.data_root}/wildrgbd_processed
+        split: train
+    window_size: 256
+  arkitscenes_stream3r:
+    _target_: dvlt.data.datasets.parser.dataverse.DataverseTrainDataset
+    view_ranking: covisibility
+    view_sampling: random_ordered
+    window_size_ratio: 8.0
+    dataverse_cfg:
+      target: stream3r_cut3r.Stream3RARKitScenes
+      params:
+        data_root: ${user.data_root}/arkitscenes_processed
+        split: train
+  scannet_stream3r:
+    _target_: dvlt.data.datasets.parser.dataverse.DataverseTrainDataset
+    view_ranking: pose
+    view_sampling: random
+    window_size_ratio: 10.0
+    dataverse_cfg:
+      target: stream3r_cut3r.Stream3RScanNet
+      params:
+        data_root: ${user.data_root}/processed_scannet
+        split: train
+  mapfree_stream3r:
+    _target_: dvlt.data.datasets.parser.dataverse.DataverseTrainDataset
+    view_ranking: covisibility
+    view_sampling: random_ordered
+    window_size_ratio: 30.0
+    depth_filter_background: true
+    dataverse_cfg:
+      target: stream3r_cut3r.Stream3RMapFree
+      params:
+        data_root: ${user.data_root}/processed_mapfree
+        split: train
+  tartanair_stream3r:
+    _target_: dvlt.data.datasets.parser.dataverse.DataverseTrainDataset
+    view_ranking: index
+    view_sampling: random
+    window_size_ratio: 3.0
+    dataverse_cfg:
+      target: stream3r_cut3r.Stream3RTartanAir
+      params:
+        data_root: ${user.data_root}/processed_tartanair
+        split: train
+  hypersim_stream3r:
+    _target_: dvlt.data.datasets.parser.dataverse.DataverseTrainDataset
+    view_ranking: pose
+    view_sampling: random
+    window_size_ratio: 10.0
+    dataverse_cfg:
+      target: stream3r_cut3r.Stream3RHyperSim
+      params:
+        data_root: ${user.data_root}/hypersim_processed
+        split: train
+  omniworld_stream3r:
+    _target_: dvlt.data.datasets.parser.dataverse.DataverseTrainDataset
+    view_ranking: index
+    view_sampling: random_ordered
+    window_size_ratio: 15.0
+    dataverse_cfg:
+      target: stream3r_cut3r.Stream3ROmniWorldGame
+      params:
+        data_root: ${user.data_root}/../OmniWorld/extracted
+        split: train
+  vkitti_stream3r:
+    _target_: dvlt.data.datasets.parser.dataverse.DataverseTrainDataset
+    view_ranking: index
+    view_sampling: random_ordered
+    window_size_ratio: 8.0
+    dataverse_cfg:
+      target: stream3r_cut3r.Stream3RVKITTI2
+      params:
+        data_root: ${user.data_root}/processed_vkitti
+        split: train
+train_config:
+  repeat_factors:
+    ase_wai: 0.3657118166
+    blendedmvs_wai: 21.3558333333
+    dl3dv_wai: 1.7674701515
+    dynamicreplica_wai: 25.7771629779
+    megadepth_wai: 36.1282894737
+    mpsd_wai: 0.1416231929
+    mvs_synth_wai: 84.2993421053
+    paralleldomain4d_wai: 31.9132841328
+    sailvos3d_wai: 117.8995398773
+    scannetpp_wai: 28.9893854749
+    spring_wai: 28.2617647059
+    tav2_wb_wai: 626.6902173913
+    unrealstereo4k_wai: 480.459375
+    co3d_stream3r: 3.8269
+    wildrgbd_stream3r: 9.809
+    arkitscenes_stream3r: 2.1067
+    scannet_stream3r: 20.5645
+    mapfree_stream3r: 12.1859
+    tartanair_stream3r: 37.3267
+    hypersim_stream3r: 3.9063
+    omniworld_stream3r: 1.5421
+    vkitti_stream3r: 36.0354
+  load_data_fields:
+  - images
+  - extrinsics_c2w
+  - intrinsics
+  - depths
+  - world_points
+  - point_masks
+test_datasets:
+  ase_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAIEvalDataset
+    max_frames: 24
+    max_scenes: 128
+    view_ranking: index
+    view_sampling: uniform
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    wai_class: ASEWAI
+    wai_kwargs:
+      split: val
+      seed: 777
+      ROOT: ${user.mapanything_data_root}/ase
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  blendedmvs_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAIEvalDataset
+    max_frames: 24
+    max_scenes: 128
+    view_ranking: index
+    view_sampling: uniform
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    wai_class: BlendedMVSWAI
+    wai_kwargs:
+      split: val
+      seed: 777
+      ROOT: ${user.mapanything_data_root}/blendedmvs
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  dl3dv_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAIEvalDataset
+    max_frames: 24
+    max_scenes: 128
+    view_ranking: index
+    view_sampling: uniform
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    wai_class: DL3DVWAI
+    wai_kwargs:
+      split: val
+      seed: 777
+      ROOT: ${user.mapanything_data_root}/dl3dv
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      mvs_confidence_filter_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  dynamicreplica_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAIEvalDataset
+    max_frames: 24
+    max_scenes: 128
+    view_ranking: index
+    view_sampling: uniform
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    wai_class: DynamicReplicaWAI
+    wai_kwargs:
+      split: val
+      seed: 777
+      ROOT: ${user.mapanything_data_root}/dynamicreplica
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  megadepth_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAIEvalDataset
+    max_frames: 24
+    max_scenes: 128
+    view_ranking: pose
+    view_sampling: uniform
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    wai_class: MegaDepthWAI
+    wai_kwargs:
+      split: val
+      seed: 777
+      ROOT: ${user.mapanything_data_root}/megadepth
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  mpsd_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAIEvalDataset
+    max_frames: 24
+    max_scenes: 128
+    view_ranking: index
+    view_sampling: uniform
+    sampling_mode: wai
+    max_depth_thresh: 500.0
+    disable_wai_crop_resize: true
+    wai_class: MPSDWAI
+    wai_kwargs:
+      split: val
+      seed: 777
+      ROOT: ${user.mapanything_data_root}/mpsd
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.15
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  mvs_synth_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAIEvalDataset
+    max_frames: 24
+    max_scenes: 128
+    view_ranking: pose
+    view_sampling: uniform
+    sampling_mode: wai
+    max_depth_thresh: 500.0
+    disable_wai_crop_resize: true
+    wai_class: MVSSynthWAI
+    wai_kwargs:
+      split: val
+      seed: 777
+      ROOT: ${user.mapanything_data_root}/mvs_synth
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  paralleldomain4d_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAIEvalDataset
+    max_frames: 24
+    max_scenes: 128
+    view_ranking: index
+    view_sampling: uniform
+    sampling_mode: wai
+    max_depth_thresh: 500.0
+    disable_wai_crop_resize: true
+    wai_class: ParallelDomain4DWAI
+    wai_kwargs:
+      split: val
+      seed: 777
+      ROOT: ${user.mapanything_data_root}/paralleldomain4d
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  sailvos3d_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAIEvalDataset
+    max_frames: 24
+    max_scenes: 128
+    view_ranking: index
+    view_sampling: uniform
+    sampling_mode: wai
+    max_depth_thresh: 500.0
+    disable_wai_crop_resize: true
+    wai_class: SAILVOS3DWAI
+    wai_kwargs:
+      split: val
+      seed: 777
+      ROOT: ${user.mapanything_data_root}/sailvos3d
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  scannetpp_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAIEvalDataset
+    max_frames: 24
+    max_scenes: 128
+    view_ranking: pose
+    view_sampling: uniform
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    wai_class: ScanNetPPWAI
+    wai_kwargs:
+      split: val
+      seed: 777
+      ROOT: ${user.mapanything_data_root}/scannetppv2
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  spring_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAIEvalDataset
+    max_frames: 24
+    max_scenes: 128
+    view_ranking: index
+    view_sampling: uniform
+    sampling_mode: wai
+    disable_wai_crop_resize: true
+    wai_class: SpringWAI
+    wai_kwargs:
+      split: val
+      seed: 777
+      ROOT: ${user.mapanything_data_root}/spring
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  tav2_wb_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAIEvalDataset
+    max_frames: 24
+    max_scenes: 128
+    view_ranking: index
+    view_sampling: uniform
+    sampling_mode: wai
+    max_depth_thresh: 500.0
+    disable_wai_crop_resize: true
+    covisibility_graph_cache_path: ${user.mapanything_tav2_wb_covisibility_graph_cache_path}
+    wai_class: TartanAirV2WBWAI
+    wai_kwargs:
+      split: val
+      seed: 777
+      ROOT: ${user.mapanything_data_root}/tav2_wb
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+  unrealstereo4k_wai:
+    _target_: dvlt.data.datasets.parser.mapanything_wai.MapAnythingWAIEvalDataset
+    max_frames: 24
+    max_scenes: 128
+    view_ranking: index
+    view_sampling: uniform
+    sampling_mode: wai
+    max_depth_thresh: 500.0
+    disable_wai_crop_resize: true
+    covisibility_fallback_root: ${user.mapanything_unrealstereo4k_covisibility_root}
+    wai_class: UnrealStereo4KWAI
+    wai_kwargs:
+      split: val
+      seed: 777
+      ROOT: ${user.mapanything_unrealstereo4k_root}
+      dataset_metadata_dir: ${user.mapanything_metadata_dir}
+      num_views: 2
+      variable_num_views: false
+      covisibility_thres: 0.25
+      resolution:
+      - 518
+      - 518
+      principal_point_centered: false
+      aug_crop: 0
+      transform: imgnorm
+      data_norm_type: identity
+test_config:
+  normalize_scene: false
+  load_data_fields:
+  - images
+  - extrinsics_c2w
+  - intrinsics
+  - depths
+  - world_points
+  - point_masks
+image_size: 504
+patch_size: 14
+tokens_per_batch: 110000
+tokens_per_image_overhead: 160
+log_training_workload_metrics: true
+dynamic_memory_token_accounting: false
+dynamic_memory_min_accounted_capacity_per_image: 0
+images_per_batch: 288
+enforce_images_per_batch_cap: true
+images_per_element:
+- 2
+- 18
+aspect_ratios:
+- 0.33
+- 1.0
+portrait_probability: 0.0
+train_allow_orientation_swap: false
+train_target_orientation_mode: match_source
+train_orientation_manifest: ${oc.env:DVLT_SOURCE_ORIENTATION_MANIFEST,outputs/cache/orientation.sqlite3}
+train_num_workers: 8
+train_prefetch_factor: 2
+disabled_train_datasets: []
+disabled_test_datasets: []
+train_loader_mode: batched
+train_worker_start_method: forkserver
+train_logical_batch_lookahead: 1
+train_reusable_buffer_count: 4
+train_asset_cache_mode: readonly
+train_asset_cache_root: ${oc.env:DVLT_TRAIN_ASSET_CACHE_ROOT,outputs/cache/train}
+train_asset_cache_fingerprint: null
+train_asset_cache_revision: v1
+train_asset_cache_datasets:
+- ase_wai
+- blendedmvs_wai
+- dl3dv_wai
+- dynamicreplica_wai
+- megadepth_wai
+- mpsd_wai
+- mvs_synth_wai
+- paralleldomain4d_wai
+- sailvos3d_wai
+- scannetpp_wai
+- spring_wai
+- tav2_wb_wai
+- unrealstereo4k_wai
+train_asset_cache_allow_disabled_datasets: false
+test_num_workers: 2
+test_worker_start_method: forkserver
+eval_cache_mode: readonly
+eval_cache_root: ${oc.env:DVLT_VALIDATION_CACHE_ROOT,outputs/cache/validation}
+eval_cache_fingerprint: null
+eval_cache_revision: v1
+collate_fn: dvlt.data.collate.default_collate_fn
+infinite_sampling: true
+distributed_eval: true
+pin_memory: true

@@ -1,0 +1,10 @@
+# Inference and Demo configuration.
+defaults:
+- model: mapanything
+- data: base
+- user: default
+- trainer: default
+- _self_
+trainer:
+  experiment_name: mapanything
+  ckpt_dir: facebook/map-anything

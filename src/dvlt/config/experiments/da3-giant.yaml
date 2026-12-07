@@ -1,0 +1,61 @@
+# Inference and Demo configuration.
+defaults:
+- model: da3
+- data: base
+- user: default
+- trainer: default
+- _self_
+model:
+  da3_cfg:
+    use_ray_pose: true
+    use_cam_enc_at_test: false
+    ref_view_strategy: first
+    net:
+      __object__:
+        path: depth_anything_3.model.dinov2.dinov2
+        name: DinoV2
+        args: as_params
+      name: vitg
+      out_layers:
+      - 19
+      - 27
+      - 33
+      - 39
+      alt_start: 13
+      qknorm_start: 13
+      rope_start: 13
+      cat_token: true
+    head:
+      __object__:
+        path: depth_anything_3.model.dualdpt
+        name: DualDPT
+        args: as_params
+      dim_in: 3072
+      output_dim: 2
+      features: 256
+      out_channels:
+      - 256
+      - 512
+      - 1024
+      - 1024
+      head_names:
+      - depth
+      - ray
+    cam_dec:
+      __object__:
+        path: depth_anything_3.model.cam_dec
+        name: CameraDec
+        args: as_params
+      dim_in: 3072
+    cam_enc:
+      __object__:
+        path: depth_anything_3.model.cam_enc
+        name: CameraEnc
+        args: as_params
+      dim_out: 1536
+data:
+  image_size: 504
+  patch_size: 14
+trainer:
+  experiment_name: da3-giant
+  ckpt_dir: depth-anything/DA3-GIANT-1.1

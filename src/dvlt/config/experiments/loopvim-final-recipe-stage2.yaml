@@ -1,0 +1,9 @@
+defaults:
+- loopvim-final-recipe-common
+- _self_
+trainer:
+  experiment_name: loopvim-final-recipe-stage2
+  ckpt_dir: ''
+  learning_rate: 1.0e-05
+  lr_warmup_steps: 5000
+  max_train_steps: 200000

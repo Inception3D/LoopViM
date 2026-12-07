@@ -1,0 +1,57 @@
+{
+  "cut3r": {
+    "repository": "https://github.com/CUT3R/CUT3R",
+    "revision": "8bc15dc92a6d7fd92920b4ec81540d3dec7d3ecf",
+    "files": [
+      {
+        "path": "datasets_preprocess/preprocess_co3d.py",
+        "sha256": "e09b6790eb6238a56ed9f56590d462453bc99e570b8f3b6ecfaf54f2a2b56acc"
+      },
+      {
+        "path": "datasets_preprocess/preprocess_wildrgbd.py",
+        "sha256": "4fb05b192f957a24465f9a9779458f01728a0aae51292c529c8fac3272cf835a"
+      },
+      {
+        "path": "datasets_preprocess/preprocess_arkitscenes.py",
+        "sha256": "adc5196672879c5e20cb2d5c73422eaa51b862a84ba3235990057d73916f76ac"
+      },
+      {
+        "path": "datasets_preprocess/generate_set_arkitscenes.py",
+        "sha256": "457342eaf7aceeac99315bb04f8c5d2139ca1f09fb9e673f68a393595f44ce87"
+      },
+      {
+        "path": "datasets_preprocess/preprocess_scannet.py",
+        "sha256": "c33aa8b8f23428bf436e615da3b809659f5c2e2b50f969d5926f208c4ae44206"
+      },
+      {
+        "path": "datasets_preprocess/preprocess_mapfree.py",
+        "sha256": "a1020be3aab912d97e0d68d771214d72c86d813b61eff5cc8586928c4c28dab0"
+      },
+      {
+        "path": "datasets_preprocess/preprocess_mapfree2.py",
+        "sha256": "50e77d0a0230246363aa252d4a68e1f19f9147c93080bf5d0e487f87489fa1f1"
+      },
+      {
+        "path": "datasets_preprocess/preprocess_tartanair.py",
+        "sha256": "405cf2d85fcad895e3cc73603a60646e68e0b9a352a00eb830797b11b97e3d17"
+      },
+      {
+        "path": "datasets_preprocess/preprocess_hypersim.py",
+        "sha256": "781710f37d859cbe6aa71d8581170f286106747b8fc6e747991ed97b2bea4e14"
+      },
+      {
+        "path": "datasets_preprocess/read_write_model.py",
+        "sha256": "c6fc769acd4340a84089d8f1f08b17e0b416e5c05a76298d2f6091892ab70600"
+      },
+      {
+        "path": "datasets_preprocess/utils/cropping.py",
+        "sha256": "d0fa01449d91f2517f6c056b04f550620aca1c56c0b0c44467f30eebb5c6e72a"
+      }
+    ]
+  },
+  "r3": {
+    "repository": "https://github.com/KevinXu02/R3",
+    "revision": "e345f1112fbc9c451d44c9c5aa22d9bfec2a954d",
+    "path": "R3/training/datasets/mapfree.py"
+  }
+}

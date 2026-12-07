@@ -1,0 +1,4 @@
+include LICENSE THIRD_PARTY_LICENSES.md
+recursive-include LICENSES *
+include third_party/map-anything/LICENSE third_party/map-anything/NOTICE
+recursive-include src/dvlt/config/experiments *.yaml

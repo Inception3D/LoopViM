@@ -1,0 +1,13 @@
+# Inference and Demo configuration.
+defaults:
+- model: pi3
+- data: base
+- user: default
+- trainer: default
+- _self_
+model:
+  use_pi3x: true
+  use_cam_cond_at_test: false
+trainer:
+  experiment_name: pi3x
+  ckpt_dir: yyfz233/Pi3X

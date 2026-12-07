@@ -1,0 +1,25 @@
+defaults:
+- loopvim-final-recipe-common
+- _self_
+model:
+  depth_head_type: conv
+  loss:
+    losses:
+      depth:
+        kwargs:
+          disable_conf: false
+          alpha: 0.2
+      ray:
+        enabled: true
+      cam:
+        enabled: true
+data:
+  images_per_batch: 108
+  tokens_per_batch: 62208
+  tokens_per_image_overhead: 0
+trainer:
+  experiment_name: loopvim-final-recipe-stage4
+  ckpt_dir: ''
+  learning_rate: 1.0e-06
+  lr_warmup_steps: 2000
+  max_train_steps: 100000

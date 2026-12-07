@@ -1,0 +1,15 @@
+MapAnything
+Copyright (c) Meta Platforms, Inc. and affiliates.
+Upstream source: https://github.com/facebookresearch/map-anything
+License: Apache License, Version 2.0 (see LICENSE in this directory).
+
+This distribution contains modified MapAnything WAI readers and utilities,
+the MapAnything inference model, and its DINOv2 support code. Modifications
+integrate DVLT data loading, portable checkpoint handling, and the inference
+baseline. Experiment-specific models and standalone training/evaluation
+entrypoints are omitted. The bundled package is installed by the root LoopViM
+project; it does not require a separate MapAnything installation.
+
+The local DINOv2 implementation and attention helper retain their original
+Meta copyright headers and source references. Other file-level attribution
+notices remain in the corresponding source files.

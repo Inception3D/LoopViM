@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loopvim-wai-processing"
+version = "0.1.0"
+description = "WAI dataset preparation for LoopViM"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = ["omegaconf>=2.3", "natsort", "pandas", "h5py", "scipy", "requests", "tqdm", "python-box"]
+
+[project.optional-dependencies]
+aria = ["projectaria-tools"]
+render = ["ninja", "trimesh", "pyrender"]
+moge = []
+mvsanywhere = ["loguru", "antialiased-cnns", "kornia", "timm", "lightning"]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.package-dir]
+wai_processing = "."
+
+[tool.setuptools.packages.find]
+where = [".."]
+include = ["wai_processing", "wai_processing.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+wai_processing = ["configs/**/*.yaml", "LICENSE", "NOTICE"]

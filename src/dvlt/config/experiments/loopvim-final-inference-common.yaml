@@ -1,0 +1,22 @@
+defaults:
+- loopvim
+- _self_
+model:
+  decoder_head_type: linear
+  load_patch_embed_weights: false
+  pretrained_depth_output_transition: null
+  finetune_mode: null
+  global_attention_mode: memory_dual_address
+  train_recurrent_depth_max: 16
+  recurrent_depth: 16
+  memory_capacity: 64
+  memory_init_seed: 0
+  memory_init_train_seed_mode: fixed
+  train_recurrent_depths: null
+  train_recurrent_depth_sampling: null
+  train_recurrent_depth_weights: null
+  train_memory_capacities: null
+  train_memory_capacity_sampling: null
+trainer:
+  pretrained_load_strict: true
+  resume_from_checkpoint: null

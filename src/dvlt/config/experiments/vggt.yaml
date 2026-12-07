@@ -1,0 +1,13 @@
+# Inference and Demo configuration.
+defaults:
+- model: vggt
+- data: base
+- user: default
+- trainer: default
+- _self_
+data:
+  image_size: 518
+  patch_size: 14
+trainer:
+  experiment_name: vggt-1B
+  ckpt_dir: facebook/VGGT-1B

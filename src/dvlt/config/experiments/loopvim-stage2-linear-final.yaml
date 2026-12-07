@@ -1,0 +1,8 @@
+defaults:
+- loopvim-final-inference-common
+- _self_
+model:
+  depth_head_type: linear
+trainer:
+  experiment_name: loopvim-stage2-linear-final
+  ckpt_dir: ${oc.env:LOOPVIM_FINAL_MODELS_ROOT,outputs/final_models}/loopvim-stage2-linear-final

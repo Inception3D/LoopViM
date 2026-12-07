@@ -1,0 +1,10 @@
+# Inference and Demo configuration.
+defaults:
+- model: pi3
+- data: base
+- user: default
+- trainer: default
+- _self_
+trainer:
+  experiment_name: pi3
+  ckpt_dir: yyfz233/Pi3

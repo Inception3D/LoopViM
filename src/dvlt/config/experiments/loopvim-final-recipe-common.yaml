@@ -1,0 +1,112 @@
+defaults:
+- model: loopvim
+- data: final_mix
+- user: default
+- trainer: default
+- _self_
+model:
+  img_size: 504
+  depth_head_type: linear
+  loss:
+    losses:
+      pmap:
+        loss_class: dvlt.model_components.loss.PointLoss
+        weight: 1.0
+        kwargs:
+          grad_loss: null
+          disable_conf: true
+      depth:
+        loss_class: dvlt.model_components.loss.DepthLoss
+        weight: 1.0
+        kwargs:
+          grad_loss: edge
+          disable_conf: true
+      ray:
+        loss_class: dvlt.model_components.loss.RayLoss
+        weight: 1.0
+        kwargs: {}
+      cam:
+        loss_class: dvlt.model_components.loss.CameraLoss
+        weight: 1.0
+        kwargs: {}
+    normalize: true
+  decoder_head_type: linear
+  finetune_mode: null
+  freeze: null
+  load_patch_embed_weights: false
+  pretrained_depth_output_transition: null
+  gradient_checkpointing_config: null
+  global_attention_mode: memory_dual_address
+  train_recurrent_depth_max: 16
+  train_recurrent_depth_min: 8
+  recurrent_depth: 16
+  recurrence_mode: gated
+  time_conditioning: interval
+  interval_sampling: linspace
+  train_recurrent_depth_beta_a: 2
+  train_recurrent_depth_beta_b: 1
+  train_recurrent_depths:
+  - 8
+  - 16
+  - 24
+  - 32
+  train_recurrent_depth_sampling: indexed_beta
+  train_recurrent_depth_weights: null
+  memory_init_seed: 0
+  memory_init_train_seed_mode: step_rank
+  memory_capacity: 64
+  train_memory_capacities:
+  - 16
+  - 32
+  - 64
+  - 128
+  train_memory_capacity_sampling: indexed_beta
+  train_memory_capacity_beta_a: 2.0
+  train_memory_capacity_beta_b: 1.0
+data: {}
+trainer:
+  experiment_name: loopvim-four-stage
+  max_train_steps: 200000
+  validation_steps: 2000
+  checkpointing_steps: 2000
+  checkpoints_total_limit: -1
+  adam_weight_decay: 0.05
+  gradient_checkpointing: true
+  set_grads_to_none: true
+  cudnn_deterministic: false
+  cudnn_benchmark: false
+  learning_rate: 1.0e-05
+  lr_scheduler: cosine
+  lr_warmup_steps: 0
+  lr_param_group_multipliers:
+    patch_embed: 0.1
+  callbacks:
+    depth_vis:
+      _target_: dvlt.callbacks.visualization.DepthVisualizationCallback
+      log_train_every_n_steps: 500
+  output_dir: ${oc.env:DVLT_EXPERIMENT_OUTPUT,outputs/experiments}
+  wandb_project_name: loopvim
+  experiment_logger:
+  - tensorboard
+  ckpt_dir: ''
+  pretrained_load_strict: true
+  resume_from_checkpoint: null
+  seed: 42
+  mixed_precision: bf16
+  scale_lr: null
+  lr_min_ratio: 0.01
+  max_grad_norm: 1.0
+  validation_recurrent_depths:
+  - 16
+  - 24
+  - 32
+  preserve_training_rng_during_validation: true
+  replay_incomplete_validation_on_resume: true
+  tensorboard_purge_on_resume: true
+  rebuild_train_dataloader_after_validation: true
+  rebuild_train_dataloader_every_n_validations: 2
+  batched_metric_sync: true
+  metric_log_interval: 20
+  print_step_interval: 20
+  profiler: minimal
+  gradient_accumulation_steps: 1

@@ -1,0 +1,27 @@
+This separately installed package adapts selected preprocessing files from
+CUT3R/CUT3R at 8bc15dc92a6d7fd92920b4ec81540d3dec7d3ecf.
+CUT3R is distributed under CC BY-NC-SA 4.0. Original NAVER DUSt3R notices
+remain in the corresponding files. COLMAP read_write_model.py retains its
+ETH Zurich and UNC Chapel Hill copyright and redistribution notice.
+
+The MapFree compact metadata serialization follows KevinXu02/R3 at
+e345f1112fbc9c451d44c9c5aa22d9bfec2a954d, R3/training/datasets/mapfree.py.
+See R3-NOTICE.txt for its training component attribution and terms.
+
+Local adaptations add explicit source/output paths, frozen sequence selection,
+isolated MapFree staging, native archive extraction, ScanNet sensor export,
+bounded workers and completion validation. Unused model imports and unused
+TartanAir optical-flow copies have been removed. Image/depth/camera conversion
+formulas are retained from the selected upstream processors.
+
+OmniWorld assets are downloaded from InternRobotics/OmniWorld on Hugging Face;
+the native extraction route preserves original files and performs no WAI
+conversion. Its native layout and camera/encoded-depth conventions follow the
+R3 reference R3/training/datasets/omniworld_game.py at the revision above.
+Runtime reading, frame filtering, sampling and caches are implemented in this
+repository rather than importing the R3 training package.
+The sensor reader follows ScanNet's documented .sens v4 format:
+https://github.com/ScanNet/ScanNet/tree/master/SensReader
+
+Dataset access conditions are separate from the software license. No dataset
+images, depths or credentials are included in this package.

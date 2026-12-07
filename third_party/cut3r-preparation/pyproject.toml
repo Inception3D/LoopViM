@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loopvim-cut3r-preparation"
+version = "0.1.0"
+description = "Selected CUT3R-format data preparation tools for LoopViM"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = ["numpy", "Pillow", "opencv-python", "scipy", "h5py", "tqdm"]
+
+[project.optional-dependencies]
+co3d = ["torch", "matplotlib"]
+wildrgbd = ["matplotlib"]
+arkitscenes = ["numpy-quaternion"]
+hypersim = ["pandas", "matplotlib"]
+download = ["huggingface-hub", "gdown"]
+all = ["loopvim-cut3r-preparation[co3d,wildrgbd,arkitscenes,hypersim,download]"]
+
+[tool.setuptools.packages.find]
+include = ["cut3r_preparation*"]
+
+[tool.setuptools]
+license-files = ["LICENSE", "NOTICE", "R3-NOTICE.txt"]
+
+[tool.setuptools.data-files]
+"share/loopvim-cut3r-preparation" = ["UPSTREAM.json", "README.md"]

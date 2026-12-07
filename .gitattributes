@@ -1,0 +1,3 @@
+# These selections are verified by their SHA-256 hashes over the packaged bytes.
+src/dvlt/data/preparation/resources/*.txt text eol=lf
+src/dvlt/data/preparation/resources/*.json text eol=lf

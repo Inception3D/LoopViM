@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "wai": {
+      "url": "https://github.com/facebookresearch/map-anything",
+      "description": "MapAnything dataset metadata; ordered training, validation and benchmark scene selections."
+    },
+    "cut3r": {
+      "url": "https://github.com/CUT3R/CUT3R",
+      "description": "CO3D and WildRGBD selected sequence/frame metadata for CUT3R-format readers."
+    }
+  },
+  "selections": {
+    "ase_wai/train": {
+      "kind": "scene_list",
+      "resource": "ase_wai.train.txt",
+      "sha256": "bba11512a4eaf31200f265cde20ed3ad5eae1e717d118407462f97e152946eab",
+      "count": 94596,
+      "numpy_dtype": "object",
+      "target": "train/ase_scene_list_train.npy",
+      "source": "wai"
+    },
+    "blendedmvs_wai/train": {
+      "kind": "scene_list",
+      "resource": "blendedmvs_wai.train.txt",
+      "sha256": "9ceea2eed8e7b53cbe7e22747c14a4c7c14ffc0f46ec219b01b53e8ac4ca8f5e",
+      "count": 450,
+      "numpy_dtype": "object",
+      "target": "train/blendedmvs_scene_list_train.npy",
+      "source": "wai"
+    },
+    "dl3dv_wai/train": {
+      "kind": "scene_list",
+      "resource": "dl3dv_wai.train.txt",
+      "sha256": "216e5a9dcbd53e7b35c1b7f66afbdae4375d0a465ec54d7febd0c9921803d97d",
+      "count": 9967,
+      "numpy_dtype": "<U68",
+      "target": "train/dl3dv_scene_list_train.npy",
+      "source": "wai"
+    },
+    "dynamicreplica_wai/train": {
+      "kind": "scene_list",
+      "resource": "dynamicreplica_wai.train.txt",
+      "sha256": "8d7401df3e3f3e6168d4d1b71df78d7d923f51b79bfd3e22e9923db31fd443bb",
+      "count": 497,
+      "numpy_dtype": "object",
+      "target": "train/dynamicreplica_scene_list_train.npy",
+      "source": "wai"
+    },
+    "megadepth_wai/train": {
+      "kind": "scene_list",
+      "resource": "megadepth_wai.train.txt",
+      "sha256": "fc427514448c53c9e64184740bd3ccd9abb74f3a96e789e8cba9ff4cfd1bb588",
+      "count": 266,
+      "numpy_dtype": "object",
+      "target": "train/megadepth_scene_list_train.npy",
+      "source": "wai"
+    },
+    "mpsd_wai/train": {
+      "kind": "scene_list",
+      "resource": "mpsd_wai.train.txt",
+      "sha256": "0632e321f089f8c76fb3b458cda42aaa50f006dda84096145d9eb5880a446d85",
+      "count": 67857,
+      "numpy_dtype": "<U48",
+      "target": "train/mpsd_scene_list_train.npy",
+      "source": "wai"
+    },
+    "mvs_synth_wai/train": {
+      "kind": "scene_list",
+      "resource": "mvs_synth_wai.train.txt",
+      "sha256": "78077a7ee4adbbaa1bd5c5b963d152a0b8616a5d1b5de33b04ba857f415640da",
+      "count": 114,
+      "numpy_dtype": "object",
+      "target": "train/mvs_synth_scene_list_train.npy",
+      "source": "wai"
+    },
+    "paralleldomain4d_wai/train": {
+      "kind": "scene_list",
+      "resource": "paralleldomain4d_wai.train.txt",
+      "sha256": "5f6322412dcc547d0d98a1eeb0882791a150a47e0ee99f33b87598175c613914",
+      "count": 813,
+      "numpy_dtype": "<U12",
+      "target": "train/paralleldomain4d_scene_list_train.npy",
+      "source": "wai"
+    },
+    "sailvos3d_wai/train": {
+      "kind": "scene_list",
+      "resource": "sailvos3d_wai.train.txt",
+      "sha256": "0a9dc07c37d05b32b1defef8823a862d9d02b89f01e85fda825847263358df2d",
+      "count": 163,
+      "numpy_dtype": "object",
+      "target": "train/sailvos3d_scene_list_train.npy",
+      "source": "wai"
+    },
+    "scannetpp_wai/train": {
+      "kind": "scene_list",
+      "resource": "scannetpp_wai.train.txt",
+      "sha256": "64cad7d5b1865dc381060d3f745a806b6fd3665696909b79a99795e8a6eef844",
+      "count": 895,
+      "numpy_dtype": "<U13",
+      "target": "train/scannetppv2_scene_list_train.npy",
+      "source": "wai"
+    },
+    "spring_wai/train": {
+      "kind": "scene_list",
+      "resource": "spring_wai.train.txt",
+      "sha256": "0fc4c46a61e2854e94ffe02ddfcc58da02d06e3e9bc7e226be165fe690a2cdc5",
+      "count": 34,
+      "numpy_dtype": "object",
+      "target": "train/spring_scene_list_train.npy",
+      "source": "wai"
+    },
+    "tav2_wb_wai/train": {
+      "kind": "scene_list",
+      "resource": "tav2_wb_wai.train.txt",
+      "sha256": "398f31d7c13e691feb7587a0faded9c73ab0e4d6ed5540616ab1eeac95c28dfd",
+      "count": 46,
+      "numpy_dtype": "object",
+      "target": "train/tav2_wb_scene_list_train.npy",
+      "source": "wai"
+    },
+    "unrealstereo4k_wai/train": {
+      "kind": "scene_list",
+      "resource": "unrealstereo4k_wai.train.txt",
+      "sha256": "cc5cec1cd19a78a808b4c31898801a8a0a90ae94e65842178eb05877580dd7df",
+      "count": 8,
+      "numpy_dtype": "object",
+      "target": "train/unrealstereo4k_scene_list_train.npy",
+      "source": "wai"
+    },
+    "ase_wai/val": {
+      "kind": "scene_list",
+      "resource": "ase_wai.val.txt",
+      "sha256": "61a47921fdf53b1e80174a743a0b9f803c40d5157b7ff7472499fdb46ac3f627",
+      "count": 4978,
+      "numpy_dtype": "object",
+      "target": "val/ase_scene_list_val.npy",
+      "source": "wai"
+    },
+    "blendedmvs_wai/val": {
+      "kind": "scene_list",
+      "resource": "blendedmvs_wai.val.txt",
+      "sha256": "4091f1c90ccab5bdbc9a047d305e59255c45ceed4124672634f636361ef41165",
+      "count": 43,
+      "numpy_dtype": "object",
+      "target": "val/blendedmvs_scene_list_val.npy",
+      "source": "wai"
+    },
+    "dl3dv_wai/val": {
+      "kind": "scene_list",
+      "resource": "dl3dv_wai.val.txt",
+      "sha256": "cce03276e4fe7d26386342beb742ab4e2db9af411c542e93b569e3840d4000ba",
+      "count": 129,
+      "numpy_dtype": "object",
+      "target": "val/dl3dv_scene_list_val.npy",
+      "source": "wai"
+    },
+    "dynamicreplica_wai/val": {
+      "kind": "scene_list",
+      "resource": "dynamicreplica_wai.val.txt",
+      "sha256": "f0dbd36f676a6f73d6b1b8a2d31bc33797860c6996240f587f4c44140ddafd9c",
+      "count": 26,
+      "numpy_dtype": "object",
+      "target": "val/dynamicreplica_scene_list_val.npy",
+      "source": "wai"
+    },
+    "megadepth_wai/val": {
+      "kind": "scene_list",
+      "resource": "megadepth_wai.val.txt",
+      "sha256": "07d53db1270f2c72109e9e19c0d83d140e36a59863fd9c0ed02b36edc6448f04",
+      "count": 3,
+      "numpy_dtype": "object",
+      "target": "val/megadepth_scene_list_val.npy",
+      "source": "wai"
+    },
+    "mpsd_wai/val": {
+      "kind": "scene_list",
+      "resource": "mpsd_wai.val.txt",
+      "sha256": "266f1806d87886c3426f67c7129ee9bfcf3b629f8f7dd9a7f90971a87186fa5c",
+      "count": 3569,
+      "numpy_dtype": "<U48",
+      "target": "val/mpsd_scene_list_val.npy",
+      "source": "wai"
+    },
+    "mvs_synth_wai/val": {
+      "kind": "scene_list",
+      "resource": "mvs_synth_wai.val.txt",
+      "sha256": "01a2547150feefcbc2d5e89cda1e4c3bf5a35320ce2beebf9ebec345a7a14936",
+      "count": 6,
+      "numpy_dtype": "object",
+      "target": "val/mvs_synth_scene_list_val.npy",
+      "source": "wai"
+    },
+    "paralleldomain4d_wai/val": {
+      "kind": "scene_list",
+      "resource": "paralleldomain4d_wai.val.txt",
+      "sha256": "8f835e6b675db5579780badca8e64a6bfd02743df9cb2bcb7e63920d97fc20be",
+      "count": 44,
+      "numpy_dtype": "object",
+      "target": "val/paralleldomain4d_scene_list_val.npy",
+      "source": "wai"
+    },
+    "sailvos3d_wai/val": {
+      "kind": "scene_list",
+      "resource": "sailvos3d_wai.val.txt",
+      "sha256": "ec8924bc5e3668a1c66139dbd706651264c19cab34ab8bc5d1abfc192b461e60",
+      "count": 8,
+      "numpy_dtype": "object",
+      "target": "val/sailvos3d_scene_list_val.npy",
+      "source": "wai"
+    },
+    "scannetpp_wai/val": {
+      "kind": "scene_list",
+      "resource": "scannetpp_wai.val.txt",
+      "sha256": "1e15c9f833d60bfb7075587d6bfc1ad2aec3a4b69dbac553ffb2ca80a266e3d0",
+      "count": 30,
+      "numpy_dtype": "object",
+      "target": "val/scannetppv2_scene_list_val.npy",
+      "source": "wai"
+    },
+    "spring_wai/val": {
+      "kind": "scene_list",
+      "resource": "spring_wai.val.txt",
+      "sha256": "ec62b312fa6d8b8f4de11074be6076ccba2eea17d3a5fe76b3a645d1cf0799ce",
+      "count": 3,
+      "numpy_dtype": "object",
+      "target": "val/spring_scene_list_val.npy",
+      "source": "wai"
+    },
+    "tav2_wb_wai/val": {
+      "kind": "scene_list",
+      "resource": "tav2_wb_wai.val.txt",
+      "sha256": "b1bf6c7ce5113ee9068aeaf430e97a307c11153c40de63ffd35f6e4d0a653949",
+      "count": 3,
+      "numpy_dtype": "object",
+      "target": "val/tav2_wb_scene_list_val.npy",
+      "source": "wai"
+    },
+    "unrealstereo4k_wai/val": {
+      "kind": "scene_list",
+      "resource": "unrealstereo4k_wai.val.txt",
+      "sha256": "818fefa89c4264d559f9b02e73e880024d41b67df30ca464eba03327940baf6a",
+      "count": 1,
+      "numpy_dtype": "object",
+      "target": "val/unrealstereo4k_scene_list_val.npy",
+      "source": "wai"
+    },
+    "eth3d_benchmark/test": {
+      "kind": "scene_list",
+      "resource": "eth3d_benchmark.test.txt",
+      "sha256": "7c4532f544934573099c7b04b6c6e3400b84910a7b876a379e8b82a1334acd94",
+      "count": 13,
+      "numpy_dtype": "object",
+      "target": "test/eth3d_scene_list_test.npy",
+      "source": "wai"
+    },
+    "scannetpp_benchmark/test": {
+      "kind": "scene_list",
+      "resource": "scannetpp_benchmark.test.txt",
+      "sha256": "259168dcaae3f3006ac0a64fa601341169df8aa972dab81ea0aac9d045e36202",
+      "count": 30,
+      "numpy_dtype": "object",
+      "target": "test/scannetppv2_scene_list_test.npy",
+      "source": "wai"
+    },
+    "tav2_wb_benchmark/test": {
+      "kind": "scene_list",
+      "resource": "tav2_wb_benchmark.test.txt",
+      "sha256": "8ee4fc670f179c364b8824c8b62be8373bb33bd0c365882b9f64ee28915913f9",
+      "count": 5,
+      "numpy_dtype": "object",
+      "target": "test/tav2_wb_scene_list_test.npy",
+      "source": "wai"
+    },
+    "co3d_stream3r/train": {
+      "kind": "selected_sequences",
+      "resource": "co3d_stream3r.train.json",
+      "sha256": "9687e1e830069085671c3fff280a086fe6cbe4cec243a6573240840eb08a6a72",
+      "count": 2511,
+      "frame_count": 251745,
+      "target": "selected_seqs_train.json",
+      "source": "cut3r"
+    },
+    "wildrgbd_stream3r/train": {
+      "kind": "selected_sequences",
+      "resource": "wildrgbd_stream3r.train.json",
+      "sha256": "cb33514c55badde7d9e4d2f0b7889779fc7d29e5f26b0120b57a3bd7720e033a",
+      "count": 1894,
+      "frame_count": 189400,
+      "target": "selected_seqs_train.json",
+      "source": "cut3r"
+    }
+  }
+}

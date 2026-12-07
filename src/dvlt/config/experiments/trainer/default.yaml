@@ -1,0 +1,15 @@
+defaults:
+  - base
+  - callbacks:
+    - pose
+    - depth
+    - intrinsics
+    - pointmap
+  - _self_
+
+seed: 42
+mixed_precision: bf16
+batched_metric_sync: false
+metric_log_interval: 1
+rebuild_train_dataloader_after_validation: false
+rebuild_train_dataloader_every_n_validations: 1
