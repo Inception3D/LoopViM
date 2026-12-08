@@ -1,7 +1,7 @@
 <h1 align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/loopvim-mark.svg"><img src="docs/media/loopvim-sparkle.webp" width="37" height="40" align="absmiddle" alt=""></picture>&nbsp;<a href="https://rover-xingyu.github.io/LoopViM/">LoopViM: Looped Visual Memory Transformer</a></h1>
 
 <p align="center">
-  <a href="https://rover-xingyu.github.io/LoopViM/"><img src="docs/media/project-page.svg" height="20" alt="LoopViM project page"></a>&nbsp;<picture><img src="docs/media/arxiv.svg" height="20" alt="arXiv"></picture>&nbsp;<a href="https://huggingface.co/Inception3D/LoopViM"><img src="docs/media/model-weights.svg" height="20" alt="Model weights on Hugging Face"></a>
+  <a href="https://rover-xingyu.github.io/LoopViM/"><img src="docs/media/project-page.svg" height="20" alt="LoopViM project page"></a>&nbsp;<a href="https://arxiv.org/abs/2612.11715"><img src="docs/media/arxiv.svg" height="20" alt="arXiv"></a>&nbsp;<a href="https://huggingface.co/Inception3D/LoopViM"><img src="docs/media/model-weights.svg" height="20" alt="Model weights on Hugging Face"></a>
   <a href="https://x.com/RoverXingyu"><img src="docs/media/x.svg" height="20" alt="X @RoverXingyu"></a>&nbsp;<a href="https://bsky.app/profile/xingyu-chen.bsky.social"><img src="docs/media/bluesky.svg" height="20" alt="Xingyu Chen on Bluesky"></a>
 </p>
 
